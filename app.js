@@ -10,6 +10,12 @@ const PAGES = [
 ];
 const PAGE = document.body.dataset.page;
 
+// GitHub finds had.html at /had, so the live site leaves .html out of its
+// addresses. Opened from a folder on your PC, the full file name is needed.
+const LIVE = location.protocol === 'https:';
+const short = address => address.replace(/index\.html$/, '').replace(/\.html$/, '');
+const pageLink = file => LIVE ? short(file) || './' : file;
+
 const VERDICTS = {
   sampling: { buy: 'Will buy', skip: 'Will not buy', undecided: 'Still deciding' },
   wanted: {},
@@ -64,7 +70,7 @@ function buildPage() {
   document.body.prepend(fragment(`
     <div class="wrap bar">
       <nav class="pages" aria-label="Pages">
-        ${PAGES.map(([id, file, name]) => `<a href="${file}"${id === PAGE ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
+        ${PAGES.map(([id, file, name]) => `<a href="${pageLink(file)}"${id === PAGE ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
       </nav>
       <button type="button" class="icon-button" id="theme"></button>
     </div>`));
@@ -345,6 +351,10 @@ function getSampled() {
 
 async function start() {
   if (PAGE === 'sampling' && location.search === SHARE) return sendWanted();
+  // Tidies the address when someone opens an older link that has .html in it
+  if (LIVE && location.pathname.endsWith('.html')) {
+    history.replaceState(null, '', short(location.pathname) + location.search + location.hash);
+  }
   buildPage();
   if (PAGE === 'wanted') {
     for (const html of await getSampled()) byId('perfumes').append(fragment(html));
