@@ -1,0 +1,3 @@
+# The photo tool's own Python setup. add-photo.bat creates it when needed.
+tools/.venv/
+__pycache__/

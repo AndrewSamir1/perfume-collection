@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>My perfume collection</title>
+<script src="settings.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="collection">
+
+<header class="wrap top">
+  <h1>My perfume collection</h1>
+  <p class="summary" id="summary"></p>
+</header>
+
+<main>
+  <!--
+      ============================================================
+      HOW TO ADD A PERFUME YOU OWN
+
+      1. Get the photo. Double-click add-photo.bat and paste the
+         perfume's fragrantica.com link. It saves the bottle without
+         its background as images/NUMBER.png, where NUMBER is the
+         number at the end of the link.
+
+      2. Copy one <article> block below, paste it, and change:
+
+      data-verdict  again | skip      (leave empty if undecided)
+      data-tags     comma separated. summer, winter and all seasons get
+                    their own colour and icon. Add anything else you
+                    like (office, date night...).
+      img src       images/NUMBER.png
+      house         the brand. Spell it the same way every time.
+      review        one <p> per paragraph, for example:
+                    <div class="review">
+                      <p>My review.</p>
+                    </div>
+
+      FINISHED OR SOLD IT? Cut its <article> block and paste it into
+      had.html. Nothing else needs changing.
+      ============================================================
+  -->
+  <div id="perfumes">
+
+    <article class="perfume" data-verdict="again" data-tags="summer">
+      <img src="images/46890.png" alt="">
+      <h2>Hawas for Him</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Fresh, sweet, aquatic smell. Very smooth and enjoyable. One of my all-time favorite freshies.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="again" data-tags="summer">
+      <img src="images/89050.png" alt="">
+      <h2>Hawas Ice</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Similar to the OG Hawas but fresher and more mass appealing. Easy grab.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="again" data-tags="winter">
+      <img src="images/110808.png" alt="">
+      <h2>Hawas Elixir</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Masculine minty vanilla with amazing projection and longevity. My favorite winter scent so far.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="summer">
+      <img src="images/112706.png" alt="">
+      <h2>Hawas Kobra</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Imagination DNA, which is not my favorite. Got it for the projection and as a clean, citrusy gym scent.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="again" data-tags="summer">
+      <img src="images/112707.png" alt="">
+      <h2>Hawas Malibu</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Smells to me like a smoky, tropical, masculine summer scent. Enjoyed it a lot.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter">
+      <img src="images/65414.png" alt="">
+      <h2>9pm</h2>
+      <p class="house">Afnan</p>
+      <div class="review">
+        <p>Similar to Hawas Gold Digger. A teenage, sweet bubblegum smell for a young audience.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter">
+      <img src="images/123313.png" alt="">
+      <h2>9pm Night Out</h2>
+      <p class="house">Afnan</p>
+      <div class="review">
+        <p>Very harsh opening, extremely sweet. I don't like the passion fruit at all. The dry down is nice, but I can't get myself to wear it because of the opening.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="again" data-tags="all seasons">
+      <img src="images/98689.png" alt="">
+      <h2>Supremacy Collector's Edition</h2>
+      <p class="house">Afnan</p>
+      <div class="review">
+        <p>One of my all-time favorites. Sweet burnt pineapple in the opening, then a smoky, amazing dry down. Very masculine, with great projection and longevity. Got many compliments from it.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="all seasons">
+      <img src="images/132522.png" alt="">
+      <h2>Nocturno Elixir</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Wanted a Bleu de Chanel dupe. Smells like an old man, with a weird lingering saliva smell. Won't buy it again.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="all seasons">
+      <img src="images/34696.png" alt="">
+      <h2>Club de Nuit Intense Man</h2>
+      <p class="house">Armaf</p>
+      <div class="review">
+        <p>Sharp, synthetic lemon opening. The dry down is nice, but the longevity is very bad. Supremacy Collector's Edition made it obsolete. Will not buy it again.</p>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

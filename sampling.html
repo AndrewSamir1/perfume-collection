@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Perfumes I've sampled</title>
+<script src="settings.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="sampling">
+
+<header class="wrap top">
+  <h1>Perfumes I've sampled</h1>
+  <p class="summary" id="summary"></p>
+</header>
+
+<main>
+  <!--
+      ============================================================
+      HOW TO ADD A PERFUME YOU SAMPLED
+
+      1. Get the photo. Double-click add-photo.bat and paste the
+         perfume's fragrantica.com link. It saves the bottle without
+         its background as images/NUMBER.png, where NUMBER is the
+         number at the end of the link.
+
+      2. Copy one <article> block below, paste it, and change:
+
+      data-verdict  buy | skip      (leave empty if still deciding)
+                    buy also shows it on the Want to buy page.
+      data-tags     comma separated. summer, winter and all seasons get
+                    their own colour and icon. Add anything else you
+                    like (office, date night...).
+      img src       images/NUMBER.png
+      house         the brand. Spell it the same way every time.
+      review        your comments, one <p> per paragraph.
+
+      BOUGHT IT? Cut its <article> block, paste it into index.html
+      and change data-verdict to again or skip.
+      ============================================================
+  -->
+  <div id="perfumes">
+
+    <article class="perfume" data-verdict="skip" data-tags="summer">
+      <img src="images/139506.png" alt="">
+      <h2>Hawas La Mer</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Weird smell.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter">
+      <img src="images/139499.png" alt="">
+      <h2>Hawas Gold Digger</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Similar to 9pm. A teenage, sweet bubblegum smell for a young audience.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="buy" data-tags="summer">
+      <img src="images/117625.png" alt="">
+      <h2>Hawas Verde</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Green, aromatic, fresh, masculine smell.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="buy" data-tags="summer">
+      <img src="images/108054.png" alt="">
+      <h2>Hawas Tropical</h2>
+      <p class="house">Rasasi</p>
+      <div class="review">
+        <p>Sweet, fresh and coconutty.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="summer">
+      <img src="images/120605.png" alt="">
+      <h2>Aquatica</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Synthetic lemon, flat smell.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="summer">
+      <img src="images/135602.png" alt="">
+      <h2>Azul</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Similar to Aquatica. Linear and synthetic.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter">
+      <img src="images/120606.png" alt="">
+      <h2>Italia</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Very heavy, old-school perfume. Smells like an old mafia boss. Very suffocating.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="buy" data-tags="winter">
+      <img src="images/130798.png" alt="">
+      <h2>Wolf</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Nice, smooth, sweet scent.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter">
+      <img src="images/118549.png" alt="">
+      <h2>Terra</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Very suffocating and spice heavy, with Middle Eastern vibes. Not for me at all.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter">
+      <img src="images/143352.png" alt="">
+      <h2>Vantage</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Very suffocating and spice heavy, with Middle Eastern vibes. Not for me at all.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="summer">
+      <img src="images/109709.png" alt="">
+      <h2>Pacific Aura</h2>
+      <p class="house">Rayhaan</p>
+      <div class="review">
+        <p>Simple mandarin smell. Very basic, nothing special.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="all seasons">
+      <img src="images/142642.png" alt="">
+      <h2>Marwa Extrait</h2>
+      <p class="house">Arabiyat Prestige</p>
+      <div class="review">
+        <p>Imagination DNA, which is not my favorite.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="buy" data-tags="summer">
+      <img src="images/78475.png" alt="">
+      <h2>Club de Nuit Blue Iconic</h2>
+      <p class="house">Armaf</p>
+      <div class="review">
+        <p>Classic, mass-appealing Bleu de Chanel DNA.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="buy" data-tags="summer">
+      <img src="images/64105.png" alt="">
+      <h2>Club de Nuit Sillage</h2>
+      <p class="house">Armaf</p>
+      <div class="review">
+        <p>Fresh, masculine, clean scent.</p>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Perfumes I want to buy</title>
+<script src="settings.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="wanted">
+
+<header class="wrap top">
+  <h1>Perfumes I want to buy</h1>
+  <p class="summary" id="summary"></p>
+</header>
+
+<main>
+  <!--
+      ============================================================
+      SAMPLED PERFUMES SHOW UP HERE ON THEIR OWN
+
+      Every perfume in sampling.html with data-verdict="buy" is added
+      to this page automatically. Don't copy those here.
+
+      TO ADD ONE YOU'LL BUY WITHOUT SAMPLING IT
+
+      1. Get the photo. Double-click add-photo.bat and paste the
+         perfume's fragrantica.com link. It saves the bottle without
+         its background as images/NUMBER.png, where NUMBER is the
+         number at the end of the link.
+
+      2. Paste this between the two div tags below, and change it:
+
+      <article class="perfume" data-tags="summer">
+        <img src="images/NUMBER.png" alt="">
+        <h2>Perfume name</h2>
+        <p class="house">Brand</p>
+        <div class="review">
+          <p>Why I want it.</p>
+        </div>
+      </article>
+
+      data-tags     comma separated. summer, winter and all seasons get
+                    their own colour and icon. Add anything else you
+                    like (office, date night...).
+      img src       images/NUMBER.png
+      house         the brand. Spell it the same way every time.
+
+      TRIED IT? Cut its <article> block, paste it into sampling.html
+      and add data-verdict="buy" or data-verdict="skip".
+      ============================================================
+  -->
+  <div id="perfumes">
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
