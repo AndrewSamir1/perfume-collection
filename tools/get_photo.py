@@ -27,7 +27,10 @@ def main(args):
             request = urllib.request.Request(URL.format(i), headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(request, timeout=30) as r:
                 img = Image.open(io.BytesIO(r.read()))
-            img.convert("RGBA").save(IMAGES / f"{i}.png", optimize=True)
+            img = img.convert("RGBA")
+            # Trim the empty margins, so bottles line up with their names
+            visible = img.getchannel("A").point(lambda a: 255 if a > 24 else 0)
+            img.crop(visible.getbbox()).save(IMAGES / f"{i}.png", optimize=True)
             print(f"Saved images/{i}.png")
         except Exception as e:
             failed = True

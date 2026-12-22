@@ -1,4 +1,4 @@
-// Shared by every page. Builds the menu, filters, cards and large view.
+// Shared by every page. Builds the menu, filters, groups, cards and large view.
 // You don't need to edit anything here to add or change perfumes.
 
 const PAGES = [
@@ -27,6 +27,9 @@ const OWNED = PAGE === 'collection' || PAGE === 'had';
 const REVIEW_LABEL = OWNED ? 'My review' : 'My comments';
 const NO_REVIEW = OWNED ? 'No review yet.' : 'No comments yet.';
 
+// How each page is split up: by verdict, by brand, or not at all
+const GROUP_BY = PAGE === 'wanted' ? null : PAGE === 'try' ? 'brand' : 'verdict';
+
 const svg = (body, size = 20) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 
@@ -36,8 +39,10 @@ const ICON = {
   moon: '<path d="M16.8 12.1A7.2 7.2 0 0 1 7.9 3.2a7.2 7.2 0 1 0 8.9 8.9z"/>',
   grid: '<rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>',
   list: '<rect x="3" y="3.5" width="4" height="4" rx="1"/><rect x="3" y="12.5" width="4" height="4" rx="1"/><path d="M10.5 5.5H17M10.5 14.5H17"/>',
-  down: '<path d="M5 8l5 5 5-5"/>',
+  down: '<path d="M5 7.8l5 5 5-5"/>',
   close: '<path d="M4 4l12 12M16 4L4 16"/>',
+  left: '<path d="M12.5 4.5L7 10l5.5 5.5"/>',
+  right: '<path d="M7.5 4.5L13 10l-5.5 5.5"/>',
   open: '<path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11.5 3H17v5.5M17 3l-8 8"/>'
 };
 
@@ -68,44 +73,43 @@ const plural = n => `${n} ${n === 1 ? 'perfume' : 'perfumes'}`;
 /* ---------- Parts every page shares ---------- */
 function buildPage() {
   document.body.prepend(fragment(`
-    <div class="wrap bar">
-      <nav class="pages" aria-label="Pages">
-        ${PAGES.map(([id, file, name]) => `<a href="${pageLink(file)}"${id === PAGE ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
-      </nav>
-      <button type="button" class="icon-button" id="theme"></button>
-    </div>`));
+    <a class="skip-link" href="#perfumes">Skip to perfumes</a>
+    <nav class="wrap pages" aria-label="Pages">
+      ${PAGES.map(([id, file, name]) => `<a href="${pageLink(file)}"${id === PAGE ? ' aria-current="page"' : ''}>${name}</a>`).join('')}
+    </nav>`));
 
   const list = byId('perfumes');
-  const main = list.parentElement;
-  main.classList.add('wrap', 'layout');
-  main.prepend(fragment(`
-    <aside class="sidebar" aria-label="Filters">
-      <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters">
-        <span id="filter-toggle-text">Filters</span>${svg(ICON.down, 18)}
-      </button>
-      <div class="filters" id="filters"></div>
-    </aside>
-    <section aria-label="Perfumes" id="section">
-      <div class="toolbar">
-        <p id="result-count" role="status"></p>
-        <button type="button" class="text-button" id="clear" hidden>Clear filters</button>
-        <div class="switch" role="group" aria-label="Layout">
-          <button type="button" data-layout="grid" aria-label="Grid" title="Grid">${svg(ICON.grid)}</button>
-          <button type="button" data-layout="list" aria-label="List" title="List">${svg(ICON.list)}</button>
+  list.classList.add('wrap');
+  list.before(fragment(`
+    <div class="toolbar">
+      <div class="wrap">
+        <div class="filters" id="filters"></div>
+        <div class="view">
+          <p id="result-count" role="status"></p>
+          <div class="switch" id="layouts" role="group" aria-label="Layout">
+            <button type="button" data-layout="grid" aria-label="Grid" title="Grid">${svg(ICON.grid)}</button>
+            <button type="button" data-layout="list" aria-label="List" title="List">${svg(ICON.list)}</button>
+          </div>
+          <button type="button" class="icon-button" id="theme"></button>
         </div>
       </div>
-    </section>`));
-  byId('section').append(list, fragment(`
-    <div class="no-results" id="no-results" hidden>
+    </div>`));
+  list.after(fragment(`
+    <div class="wrap no-results" id="no-results" hidden>
       <p>No perfumes match these filters</p>
-      <button type="button" class="text-button" id="reset">Show all perfumes</button>
+      <button type="button" class="chip" id="reset">Show all perfumes</button>
     </div>`));
 
   document.body.append(fragment(`
     <footer class="wrap">Bottle photos from <a href="https://www.fragrantica.com/">Fragrantica</a></footer>
     <dialog id="dialog" aria-labelledby="dialog-title">
-      <button type="button" class="icon-button close" id="close" aria-label="Close">${svg(ICON.close)}</button>
+      <button type="button" class="icon-button close" id="close" aria-label="Close">${svg(ICON.close, 24)}</button>
       <div class="detail" id="detail"></div>
+      <div class="steps">
+        <button type="button" id="previous">${svg(ICON.left, 24)}<span></span></button>
+        <p id="position"></p>
+        <button type="button" id="next"><span></span>${svg(ICON.right, 24)}</button>
+      </div>
     </dialog>`));
 
   const theme = byId('theme');
@@ -118,20 +122,11 @@ function buildPage() {
   };
   showTheme();
 
-  const layouts = document.querySelectorAll('.switch button');
+  const layouts = document.querySelectorAll('#layouts button');
   const showLayout = () => layouts.forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.layout === settings.get('layout')));
   layouts.forEach(b => { b.onclick = () => { settings.set('layout', b.dataset.layout); showLayout(); }; });
   showLayout();
-
-  const dialog = byId('dialog');
-  byId('close').onclick = () => dialog.close();
-  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
-
-  byId('filter-toggle').onclick = e => {
-    const button = e.currentTarget;
-    button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
-  };
 }
 
 /* ---------- Cards ---------- */
@@ -162,147 +157,276 @@ function buildCard(el) {
   const house = el.querySelector('.house');
   const review = el.querySelector('.review');
   const allTags = tags.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+  const name = title.textContent.trim();
 
   const p = {
-    el, img, review,
+    el, img, review, name,
+    // The photo's file name is the perfume's Fragrantica number
+    number: img.src.match(/(\d+)\.\w+$/)?.[1],
     verdict: verdictOf(el),
-    name: title.textContent.trim(),
     brand: house.textContent.trim(),
     season: allTags.filter(t => t in SEASONS),
     tag: allTags.filter(t => !(t in SEASONS)),
-    hasReview: review.textContent.trim() !== ''
+    button: make('button', { type: 'button', textContent: name })
   };
+  p.id = p.number || encodeURIComponent(name);
+  p.button.onclick = () => openDetail(p);
 
   img.classList.toggle('uncut', img.src.includes('fimgs.net'));
-  const panel = make('div', { className: 'panel' });
-  el.prepend(panel);
-  panel.append(img);
+  const heading = make(GROUP_BY ? 'h3' : 'h2', { className: 'name' }, p.button);
+  title.remove();
+  el.prepend(
+    make('div', { className: 'panel' }, img),
+    make('div', { className: 'who' }, heading, house, make('p', { className: 'tags' }, ...otherTags(p))));
 
-  const open = make('button', { type: 'button', textContent: p.name });
-  open.onclick = () => showDetail(p);
-  title.replaceChildren(open);
-
-  panel.after(make('div', { className: 'who' }, title, house,
-    make('p', { className: 'tags' }, ...verdictTag(p), ...otherTags(p))));
-
-  if (!p.hasReview) {
+  if (!review.textContent.trim()) {
     review.classList.add('empty');
     review.replaceChildren(make('p', { textContent: NO_REVIEW }));
   }
   return p;
 }
 
-/* ---------- Large view ---------- */
-// Fragrantica finds a perfume by the number at the end of the address, which is
-// also the photo's file name. The brand and name are only there to be readable.
-function fragranticaLink(p) {
-  const number = p.img.src.match(/(\d+)\.\w+$/)?.[1];
-  if (!number) return [];
-  const slug = text => encodeURIComponent(text.replace(/[^\p{L}\p{N}]+/gu, '-'));
-  const link = make('a', {
-    className: 'fragrantica',
-    href: `https://www.fragrantica.com/perfume/${slug(p.brand)}/${slug(p.name)}-${number}.html`,
-    target: '_blank',
-    rel: 'noopener',
-    innerHTML: '<span><strong>View on Fragrantica</strong><span>Notes, ratings and other reviews</span></span>' + svg(ICON.open)
+/* ---------- Groups ---------- */
+// Puts the cards into sections and returns the sections in page order.
+function buildGroups(perfumes) {
+  const list = byId('perfumes');
+  if (!perfumes.length) return [];
+  const known = Object.keys(VERDICT);
+  const names = {
+    brand: () => [...new Set(perfumes.map(p => p.brand))].sort((a, b) => a.localeCompare(b)),
+    verdict: () => [...known, ...new Set(perfumes.map(p => p.verdict).filter(v => !known.includes(v)))]
+  }[GROUP_BY]?.() ?? [null];
+
+  return names.map(name => {
+    const items = name === null ? perfumes : perfumes.filter(p => p[GROUP_BY] === name);
+    const cards = make('div', { className: 'cards' }, ...items.map(p => p.el));
+    const section = make('section', { className: `group by-${GROUP_BY || 'none'}` }, cards);
+    const count = make('span', { className: 'n' });
+    if (GROUP_BY) {
+      const verdict = GROUP_BY === 'verdict';
+      const look = verdict && VERDICT_STYLES[name];
+      const heading = make('h2', {}, verdict ? VERDICT[name] || 'Undecided' : name);
+      const head = make('header', { className: `group-head ${look ? look.style : ''}` }, heading, count);
+      if (look) heading.prepend(fragment(svg(look.icon, 30)));
+      if (verdict) section.dataset.verdict = name || 'undecided';
+      section.prepend(head);
+    }
+    return { section, count, items };
+  }).filter(g => {
+    if (g.items.length) list.append(g.section);
+    return g.items.length;
   });
-  return [link];
 }
 
-function showDetail(p) {
-  const img = make('img', { src: p.img.src, alt: `${p.name} bottle`, className: p.img.className });
-  const panel = make('div', { className: 'panel' }, img);
+/* ---------- Large view ---------- */
+// Fragrantica finds a perfume by the number at the end of the address. The
+// brand and name are only there to be readable.
+function fragranticaLink(p) {
+  if (!p.number) return [];
+  const slug = text => encodeURIComponent(text.replace(/[^\p{L}\p{N}]+/gu, '-'));
+  return [make('a', {
+    className: 'fragrantica',
+    href: `https://www.fragrantica.com/perfume/${slug(p.brand)}/${slug(p.name)}-${p.number}.html`,
+    target: '_blank',
+    rel: 'noopener',
+    innerHTML: '<span>View on Fragrantica</span>' + svg(ICON.open)
+  })];
+}
 
-  const list = make('dl');
-  if (Object.keys(VERDICT).length) {
-    const verdict = verdictTag(p);
-    list.append(make('dt', { textContent: VERDICT_LABEL }), make('dd', {}, ...(verdict.length ? verdict : ['Undecided'])));
-  }
-  if (p.season.length || p.tag.length) {
-    list.append(make('dt', { textContent: 'Tags' }), make('dd', { className: 'tags' }, ...otherTags(p)));
-  }
+let perfumes = [];
+let current = null;  // the perfume in the large view, if it's open
+const showing = () => perfumes.filter(p => !p.el.hidden);
 
+function fillDetail(p) {
+  current = p;
   const review = p.review.cloneNode(true);
-  byId('detail').replaceChildren(panel, make('div', { className: 'detail-text' },
-    make('h2', { id: 'dialog-title', textContent: p.name }),
-    make('p', { className: 'house', textContent: p.brand }),
-    ...(list.children.length ? [list] : []),
-    make('h3', { textContent: REVIEW_LABEL }),
-    review,
-    ...fragranticaLink(p)
-  ));
-  byId('dialog').showModal();
+  byId('detail').replaceChildren(
+    make('div', { className: 'stage' }, make('img', { src: p.img.src, alt: `${p.name} bottle`, className: p.img.className })),
+    make('div', { className: 'detail-text' },
+      make('h2', { id: 'dialog-title', textContent: p.name }),
+      make('p', { className: 'house', textContent: p.brand }),
+      make('p', { className: 'tags' }, ...verdictTag(p), ...otherTags(p)),
+      make('h3', { textContent: REVIEW_LABEL }),
+      review,
+      ...fragranticaLink(p)));
+
+  const all = showing();
+  const at = all.indexOf(p);
+  const step = (id, other, label) => {
+    const button = byId(id);
+    button.style.visibility = other ? '' : 'hidden';
+    if (!other) return;
+    button.querySelector('span').textContent = other.name;
+    button.setAttribute('aria-label', `${label}: ${other.name}`);
+  };
+  step('previous', all[at - 1], 'Previous');
+  step('next', all[at + 1], 'Next');
+  byId('position').textContent = at < 0 ? '' : `${at + 1} of ${all.length}`;
   byId('dialog').scrollTop = 0;
 }
 
+// Grows the bottle from its card into the large view and back, where the
+// browser can do that and the visitor hasn't asked for less motion.
+function animate(change) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !document.startViewTransition) { change(); return Promise.resolve(); }
+  return document.startViewTransition(change).finished.catch(() => {});
+}
+
+function show(p) {
+  if (current === p) return;
+  if (current) { fillDetail(p); return; }
+  p.img.style.viewTransitionName = 'bottle';
+  animate(() => {
+    p.img.style.viewTransitionName = '';
+    fillDetail(p);
+    byId('dialog').showModal();
+  });
+}
+
+function hide() {
+  if (!current) return;
+  const p = current;
+  current = null;
+  animate(() => {
+    byId('dialog').close();
+    p.button.focus();
+    p.img.style.viewTransitionName = 'bottle';
+  }).then(() => { p.img.style.viewTransitionName = ''; });
+}
+
+// The open perfume is kept in the address (#98689), so it can be shared and
+// the back button closes it. Some browsers don't allow that for a page opened
+// from a folder. The large view still works there, just without the address.
+function setAddress(method, state, url) {
+  try { history[method](state, '', url); } catch { /* not allowed here */ }
+}
+
+function openDetail(p) {
+  setAddress('pushState', { opened: true }, `#${p.id}`);
+  show(p);
+}
+
+function closeDetail() {
+  if (history.state?.opened) { history.back(); return; }
+  setAddress('replaceState', null, location.pathname + location.search);
+  hide();
+}
+
+function stepDetail(by) {
+  const all = showing();
+  const p = all[all.indexOf(current) + by];
+  if (!p) return;
+  setAddress('replaceState', history.state, `#${p.id}`);
+  show(p);
+}
+
+function setUpDetail() {
+  const dialog = byId('dialog');
+  const followAddress = () => {
+    const p = perfumes.find(p => p.id === location.hash.slice(1));
+    if (p) show(p); else hide();
+  };
+  byId('close').onclick = closeDetail;
+  byId('previous').onclick = () => stepDetail(-1);
+  byId('next').onclick = () => stepDetail(1);
+  dialog.addEventListener('cancel', e => { e.preventDefault(); closeDetail(); });
+  // Some browsers close it on Escape no matter what
+  dialog.addEventListener('close', () => { if (current) { current = null; closeDetail(); } });
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') stepDetail(-1);
+    if (e.key === 'ArrowRight') stepDetail(1);
+  });
+  addEventListener('popstate', followAddress);
+  followAddress();
+}
+
 /* ---------- Filters ---------- */
-function buildFilters(perfumes) {
+function buildFilters(groups) {
   const unique = key => [...new Set(perfumes.flatMap(p => p[key]))];
-  const groups = [
-    { key: 'brand', label: 'Brand', options: unique('brand').sort((a, b) => a.localeCompare(b)).map(b => [b, b]) },
-    { key: 'verdict', label: VERDICT_LABEL, options: Object.entries(VERDICT) },
+  const filters = [
+    { key: 'verdict', label: VERDICT_LABEL, options: Object.entries(VERDICT).filter(([v]) => unique('verdict').includes(v)) },
     { key: 'season', label: 'Season', options: Object.keys(SEASONS).filter(s => unique('season').includes(s)).map(s => [s, capital(s)]) },
-    { key: 'tag', label: 'Tags', options: unique('tag').sort().map(t => [t, capital(t)]) }
-  ].filter(g => g.options.length);
+    { key: 'tag', label: 'Tags', options: unique('tag').sort().map(t => [t, capital(t)]) },
+    { key: 'brand', label: 'Brand', options: unique('brand').sort((a, b) => a.localeCompare(b)).map(b => [b, b]) }
+  ].filter(f => f.options.length);
 
   const inputs = [];
-  for (const g of groups) {
-    g.selected = new Set();
-    const set = make('fieldset', {}, make('legend', { textContent: g.label }));
-    for (const [value, text] of g.options) {
+  for (const f of filters) {
+    f.selected = new Set();
+    f.badge = make('span', { className: 'badge' });
+    const menu = make('div', { className: `menu ${f.options.length > 12 ? 'long' : ''}` });
+    const button = make('summary', {}, f.label, f.badge, fragment(svg(ICON.down, 16)));
+    f.box = make('details', { className: 'filter' }, button, menu);
+    for (const [value, text] of f.options) {
       const input = make('input', { type: 'checkbox' });
       const n = make('span', { className: 'n' });
       const label = make('label', { className: 'option' }, input);
-      const look = { season: SEASONS, verdict: VERDICT_STYLES }[g.key]?.[value];
-      if (look) label.append(make('span', { className: `option-icon ${look.style}`, innerHTML: svg(look.icon, 18) }));
-      label.append(make('span', { className: 'label', textContent: text }), n);
+      const look = { season: SEASONS, verdict: VERDICT_STYLES }[f.key]?.[value];
+      if (look) label.append(make('span', { className: `chip-icon ${look.style}`, innerHTML: svg(look.icon, 18) }));
+      label.append(make('span', { className: 'option-text', textContent: text }), n);
       input.onchange = () => {
-        input.checked ? g.selected.add(value) : g.selected.delete(value);
+        input.checked ? f.selected.add(value) : f.selected.delete(value);
         update();
       };
-      inputs.push({ g, value, input, n, label });
-      set.append(label);
+      inputs.push({ f, value, input, n, label });
+      menu.append(label);
     }
-    byId('filters').append(set);
+    byId('filters').append(f.box);
   }
+  const clear = make('button', { type: 'button', className: 'clear', textContent: 'Clear' });
+  byId('result-count').after(clear);
+
+  // One menu open at a time. Clicking elsewhere or pressing Escape closes it.
+  const closeMenus = except => filters.forEach(f => { if (f.box !== except) f.box.open = false; });
+  document.addEventListener('click', e => closeMenus(e.target.closest('.filter')));
+  document.addEventListener('keydown', e => {
+    const open = e.key === 'Escape' && filters.find(f => f.box.open);
+    if (!open) return;
+    closeMenus();
+    open.box.querySelector('summary').focus();
+  });
 
   const has = (p, key, value) => [].concat(p[key]).includes(value);
-  // Within a group any ticked option counts. Across groups all must match.
-  const matches = (p, skipGroup) => groups.every(g =>
-    g === skipGroup || !g.selected.size || [...g.selected].some(v => has(p, g.key, v)));
+  // Within a filter any ticked option counts. Across filters all must match.
+  const matches = (p, except) => filters.every(f =>
+    f === except || !f.selected.size || [...f.selected].some(v => has(p, f.key, v)));
 
   function update() {
-    let shown = 0;
-    for (const p of perfumes) {
-      const visible = matches(p);
-      p.el.hidden = !visible;
-      shown += visible;
+    for (const p of perfumes) p.el.hidden = !matches(p);
+    for (const g of groups) {
+      const n = g.items.filter(p => !p.el.hidden).length;
+      g.section.hidden = !n;
+      g.count.textContent = plural(n);
     }
-    for (const { g, value, input, n, label } of inputs) {
-      const count = perfumes.filter(p => matches(p, g) && has(p, g.key, value)).length;
+    for (const { f, value, input, n, label } of inputs) {
+      const count = perfumes.filter(p => matches(p, f) && has(p, f.key, value)).length;
       n.textContent = count;
       input.disabled = count === 0 && !input.checked;
       label.classList.toggle('off', input.disabled);
     }
-    const active = groups.reduce((sum, g) => sum + g.selected.size, 0);
-    byId('result-count').textContent = active ? `${shown} of ${plural(perfumes.length)}` : plural(shown);
-    byId('filter-toggle-text').textContent = active ? `Filters (${active})` : 'Filters';
-    byId('clear').hidden = !active || !shown;
+    const active = filters.reduce((sum, f) => sum + f.selected.size, 0);
+    const shown = showing().length;
+    byId('result-count').textContent = active ? `${shown} of ${perfumes.length}` : '';
+    for (const f of filters) {
+      f.badge.textContent = f.selected.size || '';
+      f.box.classList.toggle('active', f.selected.size > 0);
+    }
+    clear.hidden = !active;
     byId('no-results').hidden = shown > 0 || !perfumes.length;
   }
 
-  byId('clear').onclick = byId('reset').onclick = () => {
-    groups.forEach(g => g.selected.clear());
+  clear.onclick = byId('reset').onclick = () => {
+    filters.forEach(f => f.selected.clear());
     inputs.forEach(i => { i.input.checked = false; });
     update();
   };
-  document.querySelector('.sidebar').hidden = !perfumes.length;
-  document.querySelector('.toolbar').hidden = !perfumes.length;
+  for (const id of ['filters', 'layouts']) byId(id).hidden = !perfumes.length;
   update();
 }
 
 /* ---------- Line under the title ---------- */
-function summary(perfumes) {
+function summary() {
   if (!perfumes.length) return 'Nothing here yet.';
   const total = verdict => perfumes.filter(p => p.verdict === verdict).length;
   // Joins only the parts that aren't zero: "a, b and c"
@@ -359,9 +483,11 @@ async function start() {
   if (PAGE === 'wanted') {
     for (const html of await getSampled()) byId('perfumes').append(fragment(html));
   }
-  const perfumes = [...document.querySelectorAll('.perfume')].map(buildCard);
-  buildFilters(perfumes);
-  byId('summary').textContent = summary(perfumes);
+  const groups = buildGroups([...document.querySelectorAll('.perfume')].map(buildCard));
+  perfumes = groups.flatMap(g => g.items);
+  buildFilters(groups);
+  byId('summary').textContent = summary();
+  setUpDetail();
 }
 
 start();
