@@ -2,6 +2,19 @@
    A gallery wall: neutral surroundings, tall narrow lettering, and the
    bottles as the only real colour. */
 
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  font-weight: 600 800;
+  font-display: block;
+  src: url("fonts/sofia-sans-extra-condensed.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sofia Sans";
+  font-weight: 400 600;
+  font-display: block;
+  src: url("fonts/sofia-sans.woff2") format("woff2");
+}
+
 :root {
   color-scheme: dark;
   --page: #1a1b1d;
@@ -46,6 +59,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 body {
   margin: 0;
+  overflow-x: clip;  /* the content slides in from the side */
   background: var(--page);
   color: var(--ink);
   font: 400 1.0625rem/1.5 var(--text);
@@ -61,7 +75,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip-link:focus { left: 12px; top: 12px; }
 
 /* ---------- Menu and title ---------- */
-.pages { display: flex; gap: clamp(8px, 2.4vw, 36px); padding-top: 14px; }
+/* Kept above the title: its tall lettering would otherwise cover the links */
+.pages { position: relative; z-index: 1; display: flex; gap: clamp(8px, 2.4vw, 36px); padding-top: 14px; }
 .pages a {
   display: flex;
   align-items: center;
@@ -73,11 +88,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .pages a:hover { color: var(--ink); }
 .pages a[aria-current] {
+  position: relative;
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 8px;
 }
+.pages a[aria-current]::after { content: ""; position: absolute; inset: auto 0 2px; height: 3px; background: currentColor; }
 
 .top { padding-top: clamp(20px, 3vw, 44px); padding-bottom: clamp(20px, 2.4vw, 36px); }
 h1 {
@@ -128,6 +142,8 @@ h1 {
   background: var(--raised);
   box-shadow: 0 16px 40px rgb(0 0 0 / .3);
 }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+.filter[open] .menu { animation: menu-in .16s ease-out; }
 .menu.long { width: 520px; columns: 2; column-gap: 8px; }
 .option { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border-radius: 8px; line-height: 1.25; break-inside: avoid; cursor: pointer; }
 .option:hover { background: var(--page); }
@@ -239,11 +255,14 @@ h1 {
 
 .panel { aspect-ratio: 4 / 5; }
 .panel img, .stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.panel img { object-position: left bottom; transition: transform .3s var(--ease); }
+.panel img { object-position: left bottom; transition: transform .3s var(--ease), opacity .18s ease-out; }
+.panel img.loading { opacity: 0; }
 /* Photos linked straight from Fragrantica still have a white background,
    so they show as a white card. Use add-photo.bat to get one without it. */
 img.uncut { border-radius: 8px; background: #fff; }
-.perfume:hover .panel img { transform: translateY(-8px); }
+@media (hover: hover) {  /* on touch screens it would stay lifted after a tap */
+  .perfume:hover .panel img { transform: translateY(-8px); }
+}
 .perfume:active .panel img { transform: scale(.98); transition-duration: .1s; }
 
 .name { margin: 18px 0 0; font: 800 1.875rem/.95 var(--display); letter-spacing: -.005em; text-wrap: balance; }
@@ -279,7 +298,9 @@ img.uncut { border-radius: 8px; background: #fff; }
 [data-layout="list"] .perfume .name { margin: 0; font-size: 2rem; }
 [data-layout="list"] .perfume .house { margin: 0; }
 [data-layout="list"] .perfume .tags { grid-column: 3; margin: 0; }
-[data-layout="list"] .perfume:hover .panel img { transform: scale(1.12); }
+@media (hover: hover) {
+  [data-layout="list"] .perfume:hover .panel img { transform: scale(1.12); }
+}
 
 /* ---------- Large view ---------- */
 dialog {
@@ -292,7 +313,7 @@ dialog {
   border: 0;
   background: var(--page);
   color: inherit;
-  overflow: auto;
+  overflow: hidden;  /* only the part above the bottom bar scrolls */
 }
 dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 
@@ -306,6 +327,7 @@ dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
   min-height: 0;
   margin: 0 auto;
   padding: 40px var(--gutter);
+  overflow: hidden auto;
 }
 .stage { height: min(70vh, 620px); }  /* photos are under 500px tall, bigger looks soft */
 .stage img { view-transition-name: bottle; }
@@ -339,8 +361,6 @@ dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .close:hover { background: var(--ink); color: var(--page); }
 
 .steps {
-  position: sticky;
-  bottom: 0;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -368,8 +388,8 @@ dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .steps p { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 /* The bottle travels between its card and the large view */
-::view-transition-group(bottle) { animation-duration: .38s; animation-timing-function: var(--ease); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+::view-transition-group(bottle) { animation-duration: .32s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 ::view-transition-old(bottle), ::view-transition-new(bottle) { height: 100%; object-fit: contain; }
 
 footer { padding-block: 28px 40px; color: var(--muted); }
@@ -395,9 +415,18 @@ footer a { color: inherit; text-underline-offset: 4px; }
   .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .name { margin-top: 14px; font-size: 1.75rem; }
 
-  .detail { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 28px; padding-block: 24px 40px; }
-  .stage { height: 44vh; }
-  .detail h3 { margin-top: 28px; }
+  /* The bottle gives up height so the comment and link fit under it */
+  .detail { display: flex; flex-direction: column; align-items: stretch; gap: 20px; padding-block: 20px; }
+  .stage { position: relative; flex: 1 1 0; min-height: 170px; max-height: 46dvh; }
+  .stage img { position: absolute; inset: 0; }
+  .detail-text { flex: none; }
+  .detail h2 { font-size: clamp(2.75rem, 12.5vw, 5rem); }
+  .detail .house { margin-top: 10px; font-size: 1.1875rem; }
+  .detail .tags { margin-top: 12px; }
+  .detail .tag { font-size: 1rem; }
+  .detail h3 { margin: 20px 0 4px; }
+  .detail .review { font-size: 1.1875rem; }
+  .fragrantica { margin-top: 12px; }
   .detail .review { max-width: 60ch; }
   .close { top: 12px; }
 }
@@ -426,5 +455,5 @@ footer a { color: inherit; text-underline-offset: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
 }

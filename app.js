@@ -70,8 +70,46 @@ const fragment = html => document.createRange().createContextualFragment(html);
 const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
 const plural = n => `${n} ${n === 1 ? 'perfume' : 'perfumes'}`;
 
+/* ---------- Moving between pages ---------- */
+// Each page notes that it was the last one open. The next page uses that to
+// slide its content in from the matching side, and the menu line across.
+const store = (key, value) => {
+  try {
+    if (value === undefined) return sessionStorage.getItem(`perfumes-${key}`);
+    sessionStorage.setItem(`perfumes-${key}`, value);
+  } catch { /* storage is turned off */ }
+  return null;
+};
+const placeOf = page => PAGES.findIndex(([id]) => id === page);
+const cameFrom = placeOf(store('last-page'));
+const direction = cameFrom < 0 ? 0 : Math.sign(placeOf(PAGE) - cameFrom);
+
+function slideMenuLine() {
+  if (!direction || still()) return;
+  // Measured by the last page, because this one's font may not be ready yet
+  const links = JSON.parse(store('menu') || '[]');
+  const from = links[cameFrom];
+  const to = links[placeOf(PAGE)];
+  if (!from || !to) return;
+  document.querySelector('.pages a[aria-current]').animate(
+    { transformOrigin: ['0 0', '0 0'], transform: [`translateX(${from.x - to.x}px) scaleX(${from.width / to.width})`, 'none'] },
+    { duration: 340, easing: EASE, pseudoElement: '::after' });
+}
+
+function slideContent(...elements) {
+  if (!direction || still()) return;
+  for (const el of elements) {
+    el.animate({ opacity: [0, 1], transform: [`translateX(${direction * 40}px)`, 'none'] }, { duration: 340, easing: EASE });
+  }
+}
+
 /* ---------- Parts every page shares ---------- */
 function buildPage() {
+  addEventListener('pagehide', () => {
+    const links = [...document.querySelectorAll('.pages a')].map(a => a.getBoundingClientRect());
+    store('menu', JSON.stringify(links.map(({ x, width }) => ({ x, width }))));
+    store('last-page', PAGE);
+  });
   document.body.prepend(fragment(`
     <a class="skip-link" href="#perfumes">Skip to perfumes</a>
     <nav class="wrap pages" aria-label="Pages">
@@ -118,14 +156,14 @@ function buildPage() {
     theme.innerHTML = svg(other === 'light' ? ICON.sun : ICON.moon, 22);
     theme.title = `Switch to ${other} theme`;
     theme.setAttribute('aria-label', theme.title);
-    theme.onclick = () => { settings.set('theme', other); showTheme(); };
+    theme.onclick = () => animate(() => { settings.set('theme', other); showTheme(); });
   };
   showTheme();
 
   const layouts = document.querySelectorAll('#layouts button');
   const showLayout = () => layouts.forEach(b =>
     b.setAttribute('aria-pressed', b.dataset.layout === settings.get('layout')));
-  layouts.forEach(b => { b.onclick = () => { settings.set('layout', b.dataset.layout); showLayout(); }; });
+  layouts.forEach(b => { b.onclick = () => glide(() => { settings.set('layout', b.dataset.layout); showLayout(); }, true); });
   showLayout();
 }
 
@@ -173,6 +211,10 @@ function buildCard(el) {
   p.button.onclick = () => openDetail(p);
 
   img.classList.toggle('uncut', img.src.includes('fimgs.net'));
+  if (!img.complete) {
+    img.classList.add('loading');
+    img.onload = img.onerror = () => img.classList.remove('loading');
+  }
   const heading = make(GROUP_BY ? 'h3' : 'h2', { className: 'name' }, p.button);
   title.remove();
   el.prepend(
@@ -262,14 +304,63 @@ function fillDetail(p) {
   step('previous', all[at - 1], 'Previous');
   step('next', all[at + 1], 'Next');
   byId('position').textContent = at < 0 ? '' : `${at + 1} of ${all.length}`;
-  byId('dialog').scrollTop = 0;
+  byId('detail').scrollTop = 0;
 }
 
-// Grows the bottle from its card into the large view and back, where the
-// browser can do that and the visitor hasn't asked for less motion.
+/* ---------- Motion ---------- */
+// Everything below is skipped for visitors who asked for less motion.
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(.2, .7, .2, 1)';
+
+// Moves the cards from where they were to where a filter or layout change puts
+// them. With resize, the bottles also grow or shrink into their new size.
+function glide(change, resize = false) {
+  if (still()) { change(); return; }
+  const parts = () => [
+    ...showing().map(p => resize ? p.el.querySelector('.panel') : p.el),
+    ...[...document.querySelectorAll('.group:not([hidden]) .group-head')]
+  ];
+  const before = new Map(parts().map(el => [el, el.getBoundingClientRect()]));
+  change();
+  const moving = parts();
+  for (const el of moving) el.getAnimations().forEach(a => a.id === 'glide' && a.cancel());
+  const onScreen = r => r.bottom > 0 && r.top < innerHeight;
+  // Measure everything first, then animate, so the browser lays out only once
+  const after = moving.map(el => el.getBoundingClientRect());
+  moving.forEach((el, i) => {
+    const from = before.get(el);
+    const to = after[i];
+    if (!onScreen(to) && !(from && onScreen(from))) return;
+    if (!from) {
+      el.animate({ opacity: [0, 1] }, { id: 'glide', duration: 220, easing: 'ease-out' });
+      return;
+    }
+    const x = from.left - to.left;
+    const y = from.top - to.top;
+    const scale = resize && el.classList.contains('panel') ? from.width / to.width : 1;
+    if (!x && !y && scale === 1) return;
+    el.animate(
+      { transformOrigin: ['0 0', '0 0'], transform: [`translate(${x}px, ${y}px) scale(${scale})`, 'none'] },
+      { id: 'glide', duration: 320, easing: EASE });
+  });
+  if (resize) {
+    for (const p of showing()) p.el.querySelector('.who').animate({ opacity: [0, 1] }, { duration: 320, easing: 'ease-in' });
+  }
+}
+
+// Slides the next or previous perfume in from the side it comes from
+function slideIn(by) {
+  if (still()) return;
+  const slide = (selector, distance, duration) => document.querySelector(selector).animate(
+    { opacity: [0, 1], transform: [`translateX(${by * distance}px)`, 'none'] }, { duration, easing: EASE });
+  slide('.stage img', 72, 320);
+  slide('.detail-text', 28, 260);
+}
+
+// Grows the bottle from its card into the large view and back, and fades
+// between themes, where the browser can do that.
 function animate(change) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || !document.startViewTransition) { change(); return Promise.resolve(); }
+  if (still() || !document.startViewTransition) { change(); return Promise.resolve(); }
   return document.startViewTransition(change).finished.catch(() => {});
 }
 
@@ -319,6 +410,7 @@ function stepDetail(by) {
   if (!p) return;
   setAddress('replaceState', history.state, `#${p.id}`);
   show(p);
+  slideIn(by);
 }
 
 function setUpDetail() {
@@ -367,7 +459,7 @@ function buildFilters(groups) {
       label.append(make('span', { className: 'option-text', textContent: text }), n);
       input.onchange = () => {
         input.checked ? f.selected.add(value) : f.selected.delete(value);
-        update();
+        glide(update);
       };
       inputs.push({ f, value, input, n, label });
       menu.append(label);
@@ -419,7 +511,7 @@ function buildFilters(groups) {
   clear.onclick = byId('reset').onclick = () => {
     filters.forEach(f => f.selected.clear());
     inputs.forEach(i => { i.input.checked = false; });
-    update();
+    glide(update);
   };
   for (const id of ['filters', 'layouts']) byId(id).hidden = !perfumes.length;
   update();
@@ -467,10 +559,17 @@ function getSampled() {
     const receive = e => {
       if (e.source === frame.contentWindow && Array.isArray(e.data?.wantedPerfumes)) finish(e.data.wantedPerfumes);
     };
-    const timer = setTimeout(finish, 5000, []);
+    const timer = setTimeout(finish, 5000, null);
     addEventListener('message', receive);
     document.body.append(frame);
   });
+}
+
+// Remembers that list, so want to buy can show it straight away next time.
+async function refreshSampled() {
+  const list = await getSampled();
+  if (list) store('sampled', JSON.stringify(list));
+  return list;
 }
 
 async function start() {
@@ -480,14 +579,28 @@ async function start() {
     history.replaceState(null, '', short(location.pathname) + location.search + location.hash);
   }
   buildPage();
+  slideMenuLine();
+  slideContent(document.querySelector('.top'));
   if (PAGE === 'wanted') {
-    for (const html of await getSampled()) byId('perfumes').append(fragment(html));
+    const saved = store('sampled');
+    const list = saved ? JSON.parse(saved) : await refreshSampled() || [];
+    for (const html of list) byId('perfumes').append(fragment(html));
   }
   const groups = buildGroups([...document.querySelectorAll('.perfume')].map(buildCard));
   perfumes = groups.flatMap(g => g.items);
   buildFilters(groups);
   byId('summary').textContent = summary();
+  slideContent(byId('perfumes'));
   setUpDetail();
+
+  // Once the page is up, check for changes to the sampled list. Want to buy
+  // starts again if you've edited it since.
+  const saved = store('sampled');
+  // It waits for the slide to finish so it can't make that stutter.
+  addEventListener('load', () => setTimeout(async () => {
+    await refreshSampled();
+    if (PAGE === 'wanted' && saved && store('sampled') !== saved) location.reload();
+  }, 600));
 }
 
 start();
