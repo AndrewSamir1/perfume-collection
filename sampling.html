@@ -36,6 +36,14 @@
       data-tags     comma separated. summer, winter and all seasons get
                     their own colour and icon. Add anything else you
                     like (office, date night...).
+      data-accords  optional. How it smells overall, strongest first. Use the
+                    top 4 main accords from its Fragrantica page, or your own.
+      data-notes    optional. The notes in it, comma separated.
+      data-inspired optional. The original it's inspired by, written as
+                    Name | Brand | NUMBER, where NUMBER is from its
+                    Fragrantica link. Get its photo with add-photo.bat.
+                    Use data-compared instead if it only smells similar.
+                    Write data-inspired="original" if it copies nothing.
       img src       images/NUMBER.png
       house         the brand. Spell it the same way every time.
       review        your comments, one <p> per paragraph.
@@ -46,7 +54,10 @@
   -->
   <div id="perfumes">
 
-    <article class="perfume" data-verdict="skip" data-tags="summer">
+    <article class="perfume" data-verdict="skip" data-tags="summer"
+             data-accords="citrus, fruity, green, aromatic"
+             data-notes="Peppermint, Mandarin, Bergamot, Black currant, Carrot, Jasmine, Fig, Amber, Woody notes"
+             data-inspired="Pacific Chill | Louis Vuitton | 81423">
       <img src="images/139506.png" alt="" loading="lazy">
       <h2>Hawas La Mer</h2>
       <p class="house">Rasasi</p>
@@ -55,7 +66,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="aromatic, vanilla, lavender, green"
+             data-notes="Pear, Lavender, Mint, Bergamot, Cinnamon, Sage, Vanilla, Amber, Cedar, Patchouli"
+             data-inspired="Ultra Male | Jean Paul Gaultier | 30947">
       <img src="images/139499.png" alt="" loading="lazy">
       <h2>Hawas Gold Digger</h2>
       <p class="house">Rasasi</p>
@@ -64,7 +78,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="citrus, aromatic, fresh spicy, woody"
+             data-notes="Lime, Rosemary, Green apple, Patchouli, Amber"
+             data-inspired="Torino21 | Xerjoff | 70424">
       <img src="images/117625.png" alt="" loading="lazy">
       <h2>Hawas Verde</h2>
       <p class="house">Rasasi</p>
@@ -73,7 +90,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="sweet, green, coconut, woody"
+             data-notes="Coconut water, Fig leaf, Ginger, Coconut, Fig, Mint, Sandalwood, Tonka bean, Musk"
+             data-inspired="Le Beau Paradise Garden | Jean Paul Gaultier | 88836">
       <img src="images/108054.png" alt="" loading="lazy">
       <h2>Hawas Tropical</h2>
       <p class="house">Rasasi</p>
@@ -82,7 +102,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="summer">
+    <article class="perfume" data-verdict="skip" data-tags="summer"
+             data-accords="citrus, sweet, coconut, vanilla"
+             data-notes="Lime, Coconut milk, Bergamot, Mandarin, Sugar cane, Jasmine, Hibiscus, Gardenia, Musk, Rum, Tonka bean, Patchouli"
+             data-inspired="Virgin Island Water | Creed | 899">
       <img src="images/120605.png" alt="" loading="lazy">
       <h2>Aquatica</h2>
       <p class="house">Rayhaan</p>
@@ -91,7 +114,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="summer">
+    <article class="perfume" data-verdict="skip" data-tags="summer"
+             data-accords="citrus, fresh, aromatic, fresh spicy"
+             data-notes="Lemon, Bergamot, Grapefruit blossom, Calone, Sandalwood"
+             data-inspired="Dior Homme Cologne | Dior | 72062">
       <img src="images/135602.png" alt="" loading="lazy">
       <h2>Azul</h2>
       <p class="house">Rayhaan</p>
@@ -100,7 +126,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="sweet, honey, vanilla, lavender"
+             data-notes="Lavender, Lemon, Bergamot, Honey, Cinnamon, Cashmeran, Jasmine, Vanilla, Tobacco, Tonka bean"
+             data-inspired="1861 Naxos | Xerjoff | 30529">
       <img src="images/120606.png" alt="" loading="lazy">
       <h2>Italia</h2>
       <p class="house">Rayhaan</p>
@@ -109,7 +138,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="winter">
+    <article class="perfume" data-verdict="buy" data-tags="winter"
+             data-accords="warm spicy, sweet, amber, woody"
+             data-notes="Cardamom, Toffee, Amberwood"
+             data-inspired="The Most Wanted Intense | Azzaro | 90953">
       <img src="images/130798.png" alt="" loading="lazy">
       <h2>Wolf</h2>
       <p class="house">Rayhaan</p>
@@ -118,7 +150,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="amber, warm spicy, aromatic, fresh spicy"
+             data-notes="Cardamom, Elemi, Sichuan pepper, Lemon, Bergamot, Patchouli, Cumin, Coriander, Anise, Saffron, Artemisia, Orange blossom, Geranium, Rose, Incense, Vanilla, Amber, Benzoin, Opoponax, Oud, Labdanum, Birch, Musk, Ambergris, Maltol"
+             data-inspired="Outlands | Amouage | 97924">
       <img src="images/118549.png" alt="" loading="lazy">
       <h2>Terra</h2>
       <p class="house">Rayhaan</p>
@@ -127,7 +162,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="amber, warm spicy, aromatic, woody"
+             data-notes="Cardamom, Pink pepper, Bergamot, Incense, Myrrh, Juniper berries, Cedar, Patchouli"
+             data-inspired="Decision | Amouage | 103892">
       <img src="images/143352.png" alt="" loading="lazy">
       <h2>Vantage</h2>
       <p class="house">Rayhaan</p>
@@ -136,7 +174,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="summer">
+    <article class="perfume" data-verdict="skip" data-tags="summer"
+             data-accords="citrus, green, aromatic, fresh spicy"
+             data-notes="Mandarin, Mint, Citron, Bergamot, Black currant, Coriander, Basil, Carrot, Rose, Fig, Ambroxan, Amber"
+             data-inspired="Pacific Chill | Louis Vuitton | 81423">
       <img src="images/109709.png" alt="" loading="lazy">
       <h2>Pacific Aura</h2>
       <p class="house">Rayhaan</p>
@@ -145,7 +186,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="all seasons">
+    <article class="perfume" data-verdict="skip" data-tags="all seasons"
+             data-accords="fresh spicy, citrus, musky, amber"
+             data-notes="Ginger, Bergamot, Petitgrain, Tea, Floral notes, Incense, Musk, Ambroxan, Guaiac wood"
+             data-inspired="Imagination | Louis Vuitton | 67370">
       <img src="images/142642.png" alt="" loading="lazy">
       <h2>Marwa Extrait</h2>
       <p class="house">Arabiyat Prestige</p>
@@ -154,7 +198,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="citrus, woody, fresh spicy, amber"
+             data-notes="Grapefruit, Lemon, Mint, Pink pepper, Coriander, Ginger, Melon, Jasmine, Nutmeg, Woody notes, Incense, Sandalwood, Amber, Cedar, Patchouli, Labdanum"
+             data-inspired="Bleu de Chanel Eau de Parfum | Chanel | 25967">
       <img src="images/78475.png" alt="" loading="lazy">
       <h2>Club de Nuit Blue Iconic</h2>
       <p class="house">Armaf</p>
@@ -163,7 +210,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="citrus, musky, woody, fresh spicy"
+             data-notes="Bergamot, Lemon, Lime, Black currant, Violet leaf, Ginger, Rose, Iris, Jasmine, Ambroxan, Musk, Sandalwood, Cedar"
+             data-inspired="Silver Mountain Water | Creed | 472">
       <img src="images/64105.png" alt="" loading="lazy">
       <h2>Club de Nuit Sillage</h2>
       <p class="house">Armaf</p>
@@ -172,7 +222,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="winter">
+    <article class="perfume" data-verdict="buy" data-tags="winter"
+             data-accords="amber, woody, citrus, leather"
+             data-notes="Grapefruit, Saffron, Mint, Bergamot, Pink pepper, Leather, Patchouli, Vetiver, Labdanum, Musk, Ambergris, Amberwood, Oakmoss"
+             data-inspired="Imperial Valley | Gissah | 80051">
       <img src="images/75834.png" alt="" loading="lazy">
       <h2>Wild Colt Elixir</h2>
       <p class="house">Assaf</p>
@@ -181,7 +234,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="white floral, citrus, woody, amber"
+             data-notes="Bergamot, Linden blossom, Orange blossom, Jasmine, Amber, Vetiver, Patchouli"
+             data-inspired="Absolu Aventus | Creed | 84112">
       <img src="images/141745.png" alt="" loading="lazy">
       <h2>Attacks Blue</h2>
       <p class="house">Assaf</p>
@@ -190,7 +246,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="winter">
+    <article class="perfume" data-verdict="buy" data-tags="winter"
+             data-accords="fruity, sweet, woody, musky"
+             data-notes="Peach, Passion fruit, Pear, Pineapple, Plum, Bergamot, Cashmere wood, Jasmine, Violet leaf, Freesia, Musk, Oud, Vanilla, Amber"
+             data-inspired="Erba Pura | Xerjoff | 55157">
       <img src="images/88825.png" alt="" loading="lazy">
       <h2>Club de Nuit Oud</h2>
       <p class="house">Armaf</p>
@@ -199,7 +258,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="powdery, vanilla, woody, citrus"
+             data-notes="Spices, Bergamot, Lemon, Amber, Patchouli, Oud, Vanilla, Sandalwood, Musk"
+             data-inspired="Drunk Lovers | BORNTOSTANDOUT | 81882">
       <img src="images/107083.png" alt="" loading="lazy">
       <h2>Mahd Al Dhahab</h2>
       <p class="house">Arabiyat Prestige</p>
@@ -208,7 +270,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="warm spicy, leather, aromatic, woody"
+             data-notes="Cardamom, Saffron, Nutmeg, Fig, Iris, Vetiver, Labdanum, Leather, Tonka bean, Vanilla, Patchouli"
+             data-inspired="Gris Charnel | BDK Parfums | 57038">
       <img src="images/115515.png" alt="" loading="lazy">
       <h2>Al Noor</h2>
       <p class="house">Arabiyat Prestige</p>
@@ -217,7 +282,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="fruity, sweet, tropical, musky"
+             data-notes="Peach, Yellow fruits, Orange, Passion fruit, Mango, Water notes, Musk, Amber, Vanilla"
+             data-inspired="Erba Gold | Xerjoff | 76683">
       <img src="images/136922.png" alt="" loading="lazy">
       <h2>Hawas Chrome</h2>
       <p class="house">Rasasi</p>
@@ -226,7 +294,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="citrus, green, fresh, fruity"
+             data-notes="Lemon, Mandarin, Orange, Pink pepper, Black tea, Black currant, Lavender, Cinnamon, Nutmeg, Guaiac wood, Patchouli"
+             data-inspired="Imagination | Louis Vuitton | 67370">
       <img src="images/134071.png" alt="" loading="lazy">
       <h2>Frankel Blue Elixir</h2>
       <p class="house">Assaf</p>
@@ -235,7 +306,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="all seasons">
+    <article class="perfume" data-verdict="buy" data-tags="all seasons"
+             data-accords="woody, powdery, aromatic, citrus"
+             data-notes="Lemon, Iris, Vetiver, Violet, Basil, Cedar, Amber, Vanilla, Musk"
+             data-inspired="Aventus | Creed | 9828">
       <img src="images/132741.png" alt="" loading="lazy">
       <h2>Frankel Black Elixir</h2>
       <p class="house">Assaf</p>
@@ -244,12 +318,27 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="buy" data-tags="summer">
+    <article class="perfume" data-verdict="buy" data-tags="summer"
+             data-accords="fruity, warm spicy, citrus, aromatic"
+             data-notes="Black currant, Bergamot, Grapefruit, Pineapple, Cardamom, Cinnamon, Citron, Pink pepper, Patchouli, Vetiver"
+             data-inspired="Absolu Aventus | Creed | 84112">
       <img src="images/136431.png" alt="" loading="lazy">
       <h2>Strike Black</h2>
       <p class="house">Assaf</p>
       <div class="review">
         <p>My favorite DNA, Creed Aventus Absolu.</p>
+      </div>
+    </article>
+
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-accords="vanilla, amber, powdery, woody"
+             data-notes="Saffron, Apple, Bergamot, Orange blossom, Coconut, Guaiac wood, Vanilla, Amber, Cashmeran"
+             data-inspired="Althaïr | Parfums de Marly | 84109">
+      <img src="images/109900.png" alt="" loading="lazy">
+      <h2>Nude Coral Diamond</h2>
+      <p class="house">Ibraq</p>
+      <div class="review">
+        <p>Too feminine leaning and very, very powdery.</p>
       </div>
     </article>
 

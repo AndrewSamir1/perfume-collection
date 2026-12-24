@@ -43,6 +43,7 @@ const ICON = {
   close: '<path d="M4 4l12 12M16 4L4 16"/>',
   left: '<path d="M12.5 4.5L7 10l5.5 5.5"/>',
   right: '<path d="M7.5 4.5L13 10l-5.5 5.5"/>',
+  spark: '<path d="M10 2.5l1.9 5.6 5.6 1.9-5.6 1.9L10 17.5l-1.9-5.6L2.5 10l5.6-1.9z"/>',
   open: '<path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12M11.5 3H17v5.5M17 3l-8 8"/>'
 };
 
@@ -51,6 +52,68 @@ const SEASONS = {
   'winter': { style: 'winter', icon: '<path d="M10 1.8v16.4M2.9 5.9l14.2 8.2M17.1 5.9L2.9 14.1M7.8 3.2L10 5.2l2.2-2M7.8 16.8l2.2-2 2.2 2"/>' },
   // Year-round cycle
   'all seasons': { style: 'all-seasons', icon: '<path d="M3 9a7.2 7.2 0 0 1 12.8-3.4L17.4 7.4M17.4 3v4.4H13M17 11a7.2 7.2 0 0 1-12.8 3.4L2.6 12.6M2.6 17v-4.4H7"/>' }
+};
+
+// Fragrantica's main accords. The number is the icon's colour, as a hue from 0
+// to 360. An accord that isn't listed here still works, just without an icon.
+const ACCORDS = {
+  'fruity': [350, '<circle cx="6" cy="14" r="3.1"/><circle cx="14" cy="13" r="3.1"/><path d="M6.6 11C7 7 9 4.3 12.5 2.5M14 9.9c-.2-3-.7-5-1.5-7.4"/>'],
+  'citrus': [52, '<path d="M2.4 6.5h15.2a7.6 7.6 0 0 1-15.2 0zM10 6.5v7.6M10 6.5l-5.3 5.4M10 6.5l5.3 5.4"/>'],
+  'aquatic': [205, '<path d="M2 6.5c2-2 3.3-2 5.3 0s3.4 2 5.4 0 3.3-2 5.3 0M2 13c2-2 3.3-2 5.3 0s3.4 2 5.4 0 3.3-2 5.3 0"/>'],
+  'fresh': [180, '<path d="M2.5 8h9a2.6 2.6 0 1 0-2.4-3.6M2.5 12h12a2.5 2.5 0 1 1-2.3 3.4"/>'],
+  'sweet': [325, '<circle cx="10" cy="10" r="3.6"/><path d="M6.7 8.5L2.4 6v8l4.3-2.5M13.3 8.5L17.6 6v8l-4.3-2.5"/>'],
+  'vanilla': [42, '<path d="M4.8 9a5.2 5.2 0 0 1 10.4 0zM6 9l4 8.8L14 9"/>'],
+  'aromatic': [265, '<path d="M10 18V5.5M10 9.5c-3.2 0-4.8-1.7-4.8-4.7 3.2 0 4.8 1.7 4.8 4.7zM10 9.5c3.2 0 4.8-1.7 4.8-4.7-3.2 0-4.8 1.7-4.8 4.7zM10 15c-3.2 0-4.8-1.5-4.8-4.2M10 15c3.2 0 4.8-1.5 4.8-4.2"/>'],
+  'green': [125, '<path d="M5.3 14.7C1.8 8.5 7 3.3 16.7 3.3c0 9.7-5.2 14.9-11.4 11.4zM3 17l7.5-7.5"/>'],
+  'fresh spicy': [90, '<path d="M12.6 5.6c2.7 0 4 1.6 3.5 4-.9 4.5-6.6 8-12.6 7.5 4-1.5 5.5-4 6-7.5.3-2.6 1.3-4 3.1-4zM12.6 5.6c0-1.7.8-2.7 2.4-3.1"/>'],
+  'warm spicy': [14, '<path d="M10 2.3c.5 3.5 5.3 5.2 5.3 9.9a5.3 5.3 0 0 1-10.6 0c0-2 .9-3.3 2-4.4.2 1.5.8 2.3 1.7 2.6-.3-3 .1-6 1.6-8.1z"/>'],
+  'amber': [30, '<path d="M6 3.5h8L17.5 8 10 17.3 2.5 8zM2.5 8h15M7.3 8l2.7 9.3L12.7 8"/>'],
+  'woody': [22, '<path d="M10 18v-4M10 2.3l4 5.2h-2l3.7 6.5H4.3L8 7.5H6z"/>'],
+  'white floral': [300, '<circle cx="10" cy="10" r="1.9"/><circle cx="10" cy="5" r="2.9"/><circle cx="15" cy="10" r="2.9"/><circle cx="10" cy="15" r="2.9"/><circle cx="5" cy="10" r="2.9"/>'],
+  'leather': [18, '<rect x="2.5" y="4.8" width="15" height="11" rx="2"/><path d="M17.5 8.5h-4a1.8 1.8 0 0 0 0 3.6h4"/>'],
+  'smoky': [220, '<path d="M6 17.5c-3-3 2.5-4.7 0-7.7s1.5-4.5.5-7.3M12.5 17.5c-3-3 2.5-4.7 0-7.7s1.5-4.5.5-7.3"/>'],
+  'musky': [290, '<path d="M6 15.5a3.7 3.7 0 0 1-.4-7.4 4.8 4.8 0 0 1 9.2-.5 4 4 0 0 1-.6 7.9z"/>'],
+  'powdery': [335, '<circle cx="10" cy="10" r="1.2"/><circle cx="10" cy="4" r="1.2"/><circle cx="10" cy="16" r="1.2"/><circle cx="4.8" cy="7" r="1.2"/><circle cx="15.2" cy="7" r="1.2"/><circle cx="4.8" cy="13" r="1.2"/><circle cx="15.2" cy="13" r="1.2"/>'],
+  'lavender': [255, '<path d="M10 18v-7"/><circle cx="10" cy="3.5" r="1.6"/><circle cx="7.6" cy="6.5" r="1.6"/><circle cx="12.4" cy="6.5" r="1.6"/><circle cx="7.6" cy="10" r="1.6"/><circle cx="12.4" cy="10" r="1.6"/>'],
+  'tropical': [160, '<path d="M8 18c.3-4 1.2-7 3-9.5M11 8.5C8.5 5.8 5.5 5.8 3 8.2M11 8.5C9.5 4.7 7 3.5 4.5 3.8M11 8.5c1-3.5 3.3-4.8 6-4.5M11 8.5c3-1.8 5.3-.8 6.3 2.2"/>'],
+  'coconut': [28, '<circle cx="10" cy="10" r="7.5"/><circle cx="7.5" cy="8" r=".7"/><circle cx="12.5" cy="8" r=".7"/><circle cx="10" cy="12" r=".7"/>'],
+  'animalic': [20, '<circle cx="10" cy="13.2" r="3.2"/><circle cx="4.5" cy="9" r="1.5"/><circle cx="8" cy="5.2" r="1.5"/><circle cx="12" cy="5.2" r="1.5"/><circle cx="15.5" cy="9" r="1.5"/>'],
+  'chocolate': [22, '<rect x="4" y="2.5" width="12" height="15" rx="1.5"/><path d="M10 2.5v15M4 7.5h12M4 12.5h12"/>'],
+  'coffee': [26, '<path d="M3.5 7.5h10V12a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4zM13.5 9H15a2 2 0 0 1 0 4h-1.5M6.5 2.8v2M10.5 2.8v2"/>'],
+  'honey': [44, '<path d="M10 2.5l6.5 3.8v7.5L10 17.5l-6.5-3.7V6.3z"/>'],
+  'balsamic': [16, '<path d="M10 2.5c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0c0-3 2-5.5 5-9.5z"/>'],
+  'nutty': [32, '<path d="M10 2.5c4 3 5.5 6 5.5 9a5.5 5.5 0 0 1-11 0c0-3 1.5-6 5.5-9zM10 7v7"/>'],
+  'rum': [36, '<path d="M4.8 3.5h10.4L14 16.5H6zM5.3 9h9.4"/>'],
+  'earthy': [40, '<path d="M3 7.5l7-4 7 4-7 4zM3 12l7 4 7-4"/>'],
+  'aldehydic': [190, '<circle cx="7" cy="12" r="4.5"/><circle cx="14.2" cy="6" r="2.8"/><circle cx="15" cy="14.5" r="1.5"/>'],
+
+  // These borrow the icon of a close relative, in their own colour
+  'marine': [198, 'aquatic'],
+  'salty': [190, 'aquatic'],
+  'ozonic': [210, 'fresh'],
+  'herbal': [140, 'aromatic'],
+  'mossy': [95, 'green'],
+  'patchouli': [70, 'green'],
+  'tobacco': [34, 'green'],
+  'conifer': [145, 'woody'],
+  'oud': [10, 'woody'],
+  'floral': [330, 'white floral'],
+  'yellow floral': [50, 'white floral'],
+  'rose': [345, 'white floral'],
+  'iris': [270, 'white floral'],
+  'violet': [280, 'white floral'],
+  'tuberose': [310, 'white floral'],
+  'cinnamon': [18, 'warm spicy'],
+  'soft spicy': [28, 'warm spicy'],
+  'caramel': [32, 'sweet'],
+  'cherry': [355, 'fruity'],
+  'cacao': [18, 'chocolate'],
+  'almond': [26, 'nutty'],
+  'whiskey': [30, 'rum'],
+  'lactonic': [45, 'balsamic'],
+  'soapy': [200, 'aldehydic'],
+  'mineral': [205, 'amber'],
+  'metallic': [215, 'amber']
 };
 
 const VERDICT_STYLES = {
@@ -189,12 +252,13 @@ function verdictOf(el) {
 }
 
 function buildCard(el) {
-  const { tags = '' } = el.dataset;
+  const { tags = '', accords = '', notes = '' } = el.dataset;
   const img = el.querySelector('img');
   const title = el.querySelector('h2');
   const house = el.querySelector('.house');
   const review = el.querySelector('.review');
-  const allTags = tags.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+  const split = text => text.split(',').map(t => t.trim().toLowerCase()).filter(Boolean);
+  const allTags = split(tags);
   const name = title.textContent.trim();
 
   const p = {
@@ -205,6 +269,8 @@ function buildCard(el) {
     brand: house.textContent.trim(),
     season: allTags.filter(t => t in SEASONS),
     tag: allTags.filter(t => !(t in SEASONS)),
+    accord: split(accords),
+    note: split(notes),
     button: make('button', { type: 'button', textContent: name })
   };
   p.id = p.number || encodeURIComponent(name);
@@ -263,16 +329,62 @@ function buildGroups(perfumes) {
 /* ---------- Large view ---------- */
 // Fragrantica finds a perfume by the number at the end of the address. The
 // brand and name are only there to be readable.
+function fragranticaAddress({ brand, name, number }) {
+  const slug = text => encodeURIComponent(text.replace(/[^\p{L}\p{N}]+/gu, '-'));
+  return `https://www.fragrantica.com/perfume/${slug(brand)}/${slug(name)}-${number}.html`;
+}
+
 function fragranticaLink(p) {
   if (!p.number) return [];
-  const slug = text => encodeURIComponent(text.replace(/[^\p{L}\p{N}]+/gu, '-'));
   return [make('a', {
     className: 'fragrantica',
-    href: `https://www.fragrantica.com/perfume/${slug(p.brand)}/${slug(p.name)}-${p.number}.html`,
+    href: fragranticaAddress(p),
     target: '_blank',
     rel: 'noopener',
     innerHTML: '<span>View on Fragrantica</span>' + svg(ICON.open)
   })];
+}
+
+// The original a perfume is inspired by, with its photo. Written in the HTML as
+// data-inspired="Name | Brand | Fragrantica number", or data-inspired="original"
+// for a perfume that isn't based on another one.
+function originalLink(p) {
+  const { inspired, compared } = p.el.dataset;
+  if (inspired?.trim().toLowerCase() === 'original') {
+    return [make('p', { className: 'original', innerHTML: `<span class="original-icon">${svg(ICON.spark, 34)}</span><strong>Original creation</strong>` })];
+  }
+  const [name, brand, number] = (inspired || compared || '').split('|').map(text => text.trim());
+  if (!name || !brand || !number) return [];
+  return [make('a', {
+    className: 'original',
+    href: fragranticaAddress({ name, brand, number }),
+    target: '_blank',
+    rel: 'noopener'
+  },
+  make('img', { src: `images/${number}.png`, alt: '' }),
+  make('span', {},
+    make('span', { className: 'original-label', textContent: inspired ? 'Inspired by' : 'Often compared to' }),
+    make('strong', { textContent: name }),
+    make('span', { className: 'original-brand', textContent: brand })))];
+}
+
+function accordIcon(accord, size) {
+  if (!Object.hasOwn(ACCORDS, accord)) return [];
+  let [hue, icon] = ACCORDS[accord];
+  if (icon in ACCORDS) icon = ACCORDS[icon][1];
+  const el = make('span', { className: 'accord-icon', innerHTML: svg(icon, size) });
+  el.style.setProperty('--hue', hue);
+  return [el];
+}
+
+// The accords and notes under the bottle
+function smellTags(p) {
+  const row = (title, className, tags) => tags.length
+    ? [make('h3', { textContent: title }), make('p', { className: `tags ${className}` }, ...tags)] : [];
+  const rows = [
+    ...row('Main accords', 'accords', p.accord.map(a => make('span', { className: 'tag' }, ...accordIcon(a, 18), capital(a)))),
+    ...row('Notes', '', p.note.map(n => make('span', { className: 'tag', textContent: capital(n) })))];
+  return rows.length ? [make('div', { className: 'smell' }, ...rows)] : [];
 }
 
 let perfumes = [];
@@ -288,9 +400,12 @@ function fillDetail(p) {
       make('h2', { id: 'dialog-title', textContent: p.name }),
       make('p', { className: 'house', textContent: p.brand }),
       make('p', { className: 'tags' }, ...verdictTag(p), ...otherTags(p)),
+      ...originalLink(p),
       make('h3', { textContent: REVIEW_LABEL }),
       review,
-      ...fragranticaLink(p)));
+      ...fragranticaLink(p)),
+    ...smellTags(p));
+  byId('detail').classList.toggle('has-smell', p.accord.length + p.note.length > 0);
 
   const all = showing();
   const at = all.indexOf(p);
@@ -436,10 +551,13 @@ function setUpDetail() {
 /* ---------- Filters ---------- */
 function buildFilters(groups) {
   const unique = key => [...new Set(perfumes.flatMap(p => p[key]))];
+  const uses = accord => perfumes.filter(p => p.accord.includes(accord)).length;
   const filters = [
     { key: 'verdict', label: VERDICT_LABEL, options: Object.entries(VERDICT).filter(([v]) => unique('verdict').includes(v)) },
     { key: 'season', label: 'Season', options: Object.keys(SEASONS).filter(s => unique('season').includes(s)).map(s => [s, capital(s)]) },
     { key: 'tag', label: 'Tags', options: unique('tag').sort().map(t => [t, capital(t)]) },
+    // Most common first. Ticking two accords finds perfumes that have both.
+    { key: 'accord', label: 'Accords', all: true, options: unique('accord').sort((a, b) => uses(b) - uses(a) || a.localeCompare(b)).map(a => [a, capital(a)]) },
     { key: 'brand', label: 'Brand', options: unique('brand').sort((a, b) => a.localeCompare(b)).map(b => [b, b]) }
   ].filter(f => f.options.length);
 
@@ -447,7 +565,7 @@ function buildFilters(groups) {
   for (const f of filters) {
     f.selected = new Set();
     f.badge = make('span', { className: 'badge' });
-    const menu = make('div', { className: `menu ${f.options.length > 12 ? 'long' : ''}` });
+    const menu = make('div', { className: `menu ${f.key === 'accord' ? 'two' : f.options.length > 12 ? 'long' : ''}` });
     const button = make('summary', {}, f.label, f.badge, fragment(svg(ICON.down, 16)));
     f.box = make('details', { className: 'filter' }, button, menu);
     for (const [value, text] of f.options) {
@@ -456,6 +574,7 @@ function buildFilters(groups) {
       const label = make('label', { className: 'option' }, input);
       const look = { season: SEASONS, verdict: VERDICT_STYLES }[f.key]?.[value];
       if (look) label.append(make('span', { className: `chip-icon ${look.style}`, innerHTML: svg(look.icon, 18) }));
+      if (f.key === 'accord') label.append(...accordIcon(value, 18));
       label.append(make('span', { className: 'option-text', textContent: text }), n);
       input.onchange = () => {
         input.checked ? f.selected.add(value) : f.selected.delete(value);
@@ -480,9 +599,10 @@ function buildFilters(groups) {
   });
 
   const has = (p, key, value) => [].concat(p[key]).includes(value);
-  // Within a filter any ticked option counts. Across filters all must match.
+  // Within a filter any ticked option counts, except accords, where all must
+  // match. Across filters all must match.
   const matches = (p, except) => filters.every(f =>
-    f === except || !f.selected.size || [...f.selected].some(v => has(p, f.key, v)));
+    f === except || !f.selected.size || [...f.selected][f.all ? 'every' : 'some'](v => has(p, f.key, v)));
 
   function update() {
     for (const p of perfumes) p.el.hidden = !matches(p);
@@ -492,7 +612,7 @@ function buildFilters(groups) {
       g.count.textContent = plural(n);
     }
     for (const { f, value, input, n, label } of inputs) {
-      const count = perfumes.filter(p => matches(p, f) && has(p, f.key, value)).length;
+      const count = perfumes.filter(p => matches(p, f.all ? null : f) && has(p, f.key, value)).length;
       n.textContent = count;
       input.disabled = count === 0 && !input.checked;
       label.classList.toggle('off', input.disabled);

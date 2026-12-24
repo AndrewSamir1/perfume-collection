@@ -35,6 +35,14 @@
       data-tags     comma separated. summer, winter and all seasons get
                     their own colour and icon. Add anything else you
                     like (office, date night...).
+      data-accords  optional. How it smells overall, strongest first. Use the
+                    top 4 main accords from its Fragrantica page, or your own.
+      data-notes    optional. The notes in it, comma separated.
+      data-inspired optional. The original it's inspired by, written as
+                    Name | Brand | NUMBER, where NUMBER is from its
+                    Fragrantica link. Get its photo with add-photo.bat.
+                    Use data-compared instead if it only smells similar.
+                    Write data-inspired="original" if it copies nothing.
       img src       images/NUMBER.png
       house         the brand. Spell it the same way every time.
       review        one <p> per paragraph, for example:
@@ -48,16 +56,22 @@
   -->
   <div id="perfumes">
 
-    <article class="perfume" data-verdict="again" data-tags="summer">
+    <article class="perfume" data-verdict="skip" data-tags="summer"
+             data-compared="Invictus Aqua | Rabanne | 34506"
+             data-accords="fruity, citrus, aquatic, fresh"
+             data-notes="Apple, Bergamot, Lemon, Cinnamon, Water notes, Plum, Orange blossom, Cardamom, Ambergris, Musk, Patchouli, Driftwood">
       <img src="images/46890.png" alt="" loading="lazy">
       <h2>Hawas for Him</h2>
       <p class="house">Rasasi</p>
       <div class="review">
-        <p>Fresh, sweet, aquatic smell. Very smooth and enjoyable. One of my all-time favorite freshies.</p>
+        <p>Fresh, sweet, aquatic smell. Very smooth and enjoyable. One of my all-time favorite freshies. I don't need both this and Hawas Ice because they are too similar, so I will choose Ice because it's more versatile.</p>
       </div>
     </article>
 
-    <article class="perfume" data-verdict="again" data-tags="summer">
+    <article class="perfume" data-verdict="again" data-tags="summer"
+             data-inspired="Invictus Aqua (2018) | Rabanne | 48760"
+             data-accords="fruity, citrus, sweet, fresh"
+             data-notes="Apple, Lemon, Bergamot, Star anise, Plum, Orange blossom, Cardamom, Musk, Amber, Driftwood, Moss">
       <img src="images/89050.png" alt="" loading="lazy">
       <h2>Hawas Ice</h2>
       <p class="house">Rasasi</p>
@@ -66,7 +80,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="again" data-tags="winter">
+    <article class="perfume" data-verdict="again" data-tags="winter"
+             data-inspired="Le Male Elixir | Jean Paul Gaultier | 81642"
+             data-accords="vanilla, aromatic, green, sweet"
+             data-notes="Mint, Bergamot, Artemisia, Dark chocolate, Lavender, Benzoin, Vanilla, Tonka bean, Musk">
       <img src="images/110808.png" alt="" loading="lazy">
       <h2>Hawas Elixir</h2>
       <p class="house">Rasasi</p>
@@ -75,7 +92,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="summer">
+    <article class="perfume" data-verdict="skip" data-tags="summer"
+             data-inspired="Imagination | Louis Vuitton | 67370"
+             data-accords="citrus, fresh spicy, fresh, green"
+             data-notes="Ginger, Bergamot, Tangerine, Green tea, Neroli, Cinnamon, Musk, Woody notes, Amber">
       <img src="images/112706.png" alt="" loading="lazy">
       <h2>Hawas Kobra</h2>
       <p class="house">Rasasi</p>
@@ -84,7 +104,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="again" data-tags="summer">
+    <article class="perfume" data-verdict="again" data-tags="summer"
+             data-inspired="Le Beau Le Parfum | Jean Paul Gaultier | 72158"
+             data-accords="sweet, amber, citrus, fruity"
+             data-notes="Pineapple, Orange, Grapefruit, Amber, Iris, Lavender, Tonka bean, Musk, Patchouli, Cashmeran">
       <img src="images/112707.png" alt="" loading="lazy">
       <h2>Hawas Malibu</h2>
       <p class="house">Rasasi</p>
@@ -93,7 +116,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-inspired="Ultra Male | Jean Paul Gaultier | 30947"
+             data-accords="vanilla, amber, warm spicy, fruity"
+             data-notes="Apple, Cinnamon, Lavender, Bergamot, Orange blossom, Lily of the valley, Vanilla, Tonka bean, Amber, Patchouli">
       <img src="images/65414.png" alt="" loading="lazy">
       <h2>9pm</h2>
       <p class="house">Afnan</p>
@@ -102,7 +128,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="winter">
+    <article class="perfume" data-verdict="skip" data-tags="winter"
+             data-inspired="original"
+             data-accords="woody, fruity, warm spicy, sweet"
+             data-notes="Dragon fruit, Cognac, Lavender, Apple, Bergamot, Toffee, Suede, Cardamom, Cedar, Mahonial, Tonka bean, Akigalawood, Ambrofix, Patchouli">
       <img src="images/123313.png" alt="" loading="lazy">
       <h2>9pm Night Out</h2>
       <p class="house">Afnan</p>
@@ -111,7 +140,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="again" data-tags="all seasons">
+    <article class="perfume" data-verdict="again" data-tags="all seasons"
+             data-inspired="Absolu Aventus | Creed | 84112"
+             data-accords="fruity, sweet, white floral, citrus"
+             data-notes="Pineapple, Bergamot, White flowers, Apple, Orange blossom, Birch, Amber, Oakmoss, Musk, Ambergris">
       <img src="images/98689.png" alt="" loading="lazy">
       <h2>Supremacy Collector's Edition</h2>
       <p class="house">Afnan</p>
@@ -120,7 +152,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="all seasons">
+    <article class="perfume" data-verdict="skip" data-tags="all seasons"
+             data-inspired="Bleu de Chanel L'Exclusif | Chanel | 113429"
+             data-accords="citrus, aromatic, fresh spicy, woody"
+             data-notes="Lemon, Bergamot, Mint, Artemisia, Lavender, Geranium, Pineapple, Sandalwood">
       <img src="images/132522.png" alt="" loading="lazy">
       <h2>Nocturno Elixir</h2>
       <p class="house">Rayhaan</p>
@@ -129,7 +164,10 @@
       </div>
     </article>
 
-    <article class="perfume" data-verdict="skip" data-tags="all seasons">
+    <article class="perfume" data-verdict="skip" data-tags="all seasons"
+             data-inspired="Aventus | Creed | 9828"
+             data-accords="citrus, fruity, leather, smoky"
+             data-notes="Lemon, Pineapple, Bergamot, Black currant, Apple, Birch, Jasmine, Rose, Musk, Ambergris, Patchouli, Vanilla">
       <img src="images/34696.png" alt="" loading="lazy">
       <h2>Club de Nuit Intense Man</h2>
       <p class="house">Armaf</p>
